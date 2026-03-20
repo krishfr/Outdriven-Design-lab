@@ -16,6 +16,18 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+@keyframes logoColorShift {
+  0%, 100% { 
+    filter: grayscale(0%) brightness(100%); 
+  }
+  50% { 
+    filter: grayscale(100%) brightness(200%); /* Turns the orange into a bright white */
+  }
+}
+
+.animate-logo-color {
+  animation: logoColorShift 2.5s ease-in-out infinite;
+}
 
 @keyframes fadeIn {
   from {
@@ -39,6 +51,30 @@
   }
 }
 
+@keyframes logoPulse {
+  0%, 100% { color: #ffffff; }
+  50% { color: #FF4D3D; }
+}
+
+@keyframes servicePulse {
+  0%, 100% { color: #ffffff; }
+  50% { color: #FF4D3D; }
+}
+
+/* Fast and Aggressive - 2.5 seconds */
+.animate-logo-pulse {
+  animation: logoPulse 2.5s ease-in-out infinite;
+}
+
+/* Slightly Slower Offset - 3.2 seconds */
+.animate-service-pulse {
+  animation: servicePulse 3.2s ease-in-out infinite;
+}
+
+.animate-brand-pulse {
+  animation: colorPulse 4s ease-in-out infinite;
+}
+
 @layer components {
   .animate-fade-in {
     animation: fadeIn 0.3s ease-out forwards;
@@ -47,4 +83,32 @@
   .animate-slide-in-right {
     animation: slideInRight 0.5s ease-out forwards;
   }
+}
+
+@keyframes sequentialPulse {
+  0%, 100% { color: #ffffff; }
+  50% { color: #FF4D3D; }
+}
+
+.animate-seq-1 { animation: sequentialPulse 4s ease-in-out infinite; animation-delay: 0s; }
+.animate-seq-2 { animation: sequentialPulse 4s ease-in-out infinite; animation-delay: 1s; }
+.animate-seq-3 { animation: sequentialPulse 4s ease-in-out infinite; animation-delay: 2s; }
+.animate-seq-4 { animation: sequentialPulse 4s ease-in-out infinite; animation-delay: 3s; }
+
+@keyframes curtainDown {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes curtainUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+.animate-curtain-down {
+  animation: curtainDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-curtain-up {
+  animation: curtainUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
